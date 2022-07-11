@@ -24,7 +24,7 @@
 ### Subir los archivos al servidor
 >git push -u origin --all
 
-## Agregar Origen y enviar cambios
+## Agregar origen y enviar cambios
 >git remote add origin https://domain@dev.azure.com/company
 
 >git push -u origin --all
