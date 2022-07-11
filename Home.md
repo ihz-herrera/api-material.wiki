@@ -2,7 +2,9 @@
 
 //Establecer nombre y correo de git
 >git config --global user.name "ivan herrera"
+
 >git config --global user.email "ivan@mail.com"
+
 >git config list
 
 //Inicializar un repositorio vacio
