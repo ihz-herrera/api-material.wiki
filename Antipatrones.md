@@ -15,7 +15,7 @@ Consumir recursos de memoria en exceso debido a no liberar objetos reservados di
 ## Poltergeist 
 Son diseños no dimensionados correctamente, es decir se tienen demasiadas clases en un programa o tablas en una base de datos. También puede ser clases o tablas con mínimas responsabilidades. Muchas veces se utiliza para disfrazar la presencia del anti-patrón The God. Se colocan clases inútiles, que disfrazan el hecho que todo el sistema se encuentra construido en uno, o unos cuantos archivos, módulos o clases. Este anti-patrón sugiere un modelo de análisis y/o diseño inestable: el diseño no coincide con la implementación, y por ello es imposible hacer extensiones al sistema, porque entre tanto “fantasma”, encontrar los elementos relevantes es imposible.
 
-## Input kludge: 
+## Input kludge
 No especificar e implementar el manejo de entradas inválidas.
 
 ## Sequential coupling 
