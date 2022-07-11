@@ -10,8 +10,9 @@
 //Inicializar un repositorio vacio
 >git init
 
-//incluir un archivo al control de código fuente
->git add <nameOfFile>
+//I
+ncluir un archivo al control de código fuente
+>git add nameOfFile
 
 //Confirmar cambios
 >git commit -m "comment about commit"-u
@@ -22,7 +23,7 @@
 //Subir los archivos al servidor
 >git push -u origin --all
 
-//Agregar Origen y 
+//Agregar Origen y enviar cambios
 >git remote add origin https://domain@dev.azure.com/company
 
 >git push -u origin --all
