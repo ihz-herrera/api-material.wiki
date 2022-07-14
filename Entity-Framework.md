@@ -20,7 +20,7 @@ protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
 }
 ```
 
-## Configurar | Inyección de Dependencias
+## Inyectar DbContext
 ```
 //Todo: desactivar log de EntityFramework
 var connectionString = config.GetConnectionString("MSSqlConnectionString");
@@ -39,3 +39,15 @@ service.AddDbContext<DataBaseContext>(o => o.UseSqlServer (connectionString)
     "PGConnection": "Server=127.0.0.1;Port=5432;Database=BDEntrenamiento;User ID= usuario;password=password;"
   }
 ```
+## Obtener Cadena de Conexión
+
+>Obtener cadena de conexión de `appsettings.json` en `Startup.cs`
+
+```
+var cnnString = Configuration.GetConnectrionString("connectionName");
+```
+>Configurar **DbContext** en `Startup.cs`
+```
+services.AddDbContext<DbContext>(o => o.UseSqlServer(cnnString));
+```
+
