@@ -32,3 +32,10 @@ service.AddDbContext<DataBaseContext>(o => o.UseSqlServer (connectionString)
 );
 ```
 
+## Cadenas de Conexión
+```
+"ConnectionStrings": {
+    "MSSqlConnection": "server= .\\MSSQLServer01; Initial Catalog= BDEntrenamiento; Trusted_Connection=True",
+    "PGConnection": "Server=127.0.0.1;Port=5432;Database=BDEntrenamiento;User ID= usuario;password=password;"
+  }
+```
