@@ -1,4 +1,7 @@
 [Git Page](https://git-scm.com/)\
 [Serilog Page](https://serilog.net/)\
 [Serilog Getting Started](https://github.com/serilog/serilog/wiki/Getting-Started)\
-[Connection Strings](https://www.connectionstrings.com/sql-server/)
+[Connection Strings](https://www.connectionstrings.com/sql-server/)\
+[Entity Framework](https://www.entityframeworktutorial.net/efcore/entity-framework-core.aspx)\
+[SQL to Entity](https://codverter.com/src/sqltoclass?prg=1&db=1&sample=1)
+
