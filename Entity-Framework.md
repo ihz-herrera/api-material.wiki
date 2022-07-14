@@ -4,13 +4,13 @@ Scaffold-DbContext [-Connection] [-Provider] [-OutputDir] [-Context] [-Schemas>]
                     [-DataAnnotations] [-Force] [-Project] [-StartupProject] [<CommonParameters>]
 
 
-```
+``` csharp
 Scaffold-DbContext "Server=.\SQLExpress;Database=SchoolDB;Trusted_Connection=True;" Microsoft.EntityFrameworkCore.SqlServer -OutputDir Entidades
 ```
 
 ## Configurar Cadena de conexión
 
-```
+``` csharp
 protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
 {
   if (!optionsBuilder.IsConfigured)
@@ -21,7 +21,7 @@ protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
 ```
 
 ## Inyectar DbContext
-```
+``` csharp
 //Todo: desactivar log de EntityFramework
 var connectionString = config.GetConnectionString("MSSqlConnectionString");
 service.AddDbContext<DataBaseContext>(o => o.UseSqlServer (connectionString)
@@ -33,7 +33,7 @@ service.AddDbContext<DataBaseContext>(o => o.UseSqlServer (connectionString)
 ```
 
 ## Cadenas de Conexión
-```
+``` csharp
 "ConnectionStrings": {
     "MSSqlConnection": "server= .\\MSSQLServer01; Initial Catalog= BDEntrenamiento; Trusted_Connection=True",
     "PGConnection": "Server=127.0.0.1;Port=5432;Database=BDEntrenamiento;User ID= usuario;password=password;"
@@ -43,11 +43,11 @@ service.AddDbContext<DataBaseContext>(o => o.UseSqlServer (connectionString)
 
 >Obtener cadena de conexión de `appsettings.json` en `Startup.cs`
 
-```
+``` csharp
 var cnnString = Configuration.GetConnectrionString("connectionName");
 ```
 >Configurar **DbContext** en `Startup.cs`
-```
+``` csharp
 services.AddDbContext<DbContext>(o => o.UseSqlServer(cnnString));
 ```
 
