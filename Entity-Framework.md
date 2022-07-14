@@ -1,0 +1,34 @@
+## DataBase First
+
+Scaffold-DbContext [-Connection] [-Provider] [-OutputDir] [-Context] [-Schemas>] [-Tables>] 
+                    [-DataAnnotations] [-Force] [-Project] [-StartupProject] [<CommonParameters>]
+
+
+```
+Scaffold-DbContext "Server=.\SQLExpress;Database=SchoolDB;Trusted_Connection=True;" Microsoft.EntityFrameworkCore.SqlServer -OutputDir Entidades
+```
+
+## Configurar Cadena de conexión
+
+```
+protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+{
+  if (!optionsBuilder.IsConfigured)
+  {
+     optionsBuilder.UseSqlServer(@"Server = sqlservername; Initial Catalog=BDEntrenamiento; Trusted_Connection = True ");
+  }
+}
+```
+
+## Configurar | Inyección de Dependencias
+```
+//Todo: desactivar log de EntityFramework
+var connectionString = config.GetConnectionString("MSSqlConnectionString");
+service.AddDbContext<DataBaseContext>(o => o.UseSqlServer (connectionString)
+   .LogTo(Console.WriteLine,
+         new[] { DbLoggerCategory.Database.Command.Name },
+         Microsoft.Extensions.Logging.LogLevel.Information)
+   .EnableSensitiveDataLogging()
+);
+```
+
