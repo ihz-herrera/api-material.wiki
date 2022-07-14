@@ -15,7 +15,7 @@ protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
 {
   if (!optionsBuilder.IsConfigured)
   {
-     optionsBuilder.UseSqlServer(@"Server = sqlservername; Initial Catalog=BDEntrenamiento; Trusted_Connection = True ");
+     optionsBuilder.UseSqlServer(@"Server=sqlservername; Initial Catalog=BDEntrenamiento; Trusted_Connection=True");
   }
 }
 ```
