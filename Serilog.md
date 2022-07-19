@@ -1,6 +1,12 @@
 ## Configurar Serilog HardCode
 
 ```
+Log.Logger = new LoggerConfiguration()
+   .MinimumLevel.Debug()
+   .WriteTo.Console()
+   .WriteTo.SQLite(@"D:\01.Entrenamiento\logs\log.db")
+   .MinimumLevel.Override("Microsoft",Serilog.Events.LogEventLevel.Warning)
+   .CreateLogger();
 ```
 
 
