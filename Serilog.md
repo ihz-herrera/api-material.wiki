@@ -1,6 +1,6 @@
 ## Configurar Serilog HardCode
 
-```
+``` csharp
 Log.Logger = new LoggerConfiguration()
    .MinimumLevel.Debug()
    .WriteTo.Console()
