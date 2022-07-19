@@ -1,4 +1,10 @@
-## Configurar Serilog desde appsettings.json
+## Configurar Serilog HardCode
+
+```
+```
+
+
+## Configurar Serilog  appsettings.json
 
 Agregar configuración de Serilog en archivo  `program.cs` 
 
@@ -27,7 +33,7 @@ public static IHostBuilder CreateHostBuilder(string[] args) =>
     ;
 ```
 
-## Agregar configuración de Serilog en appsettings.json
+Agregar configuración de Serilog en appsettings.json
 
 ``` json
 "Serilog": {
@@ -38,7 +44,6 @@ public static IHostBuilder CreateHostBuilder(string[] args) =>
         "System": "Warning"
       }
     },
-
     "Enrich": [ "FromLogContext", "WithMachineName", "WithProcessId", "WithThreadId" ],
     "WriteTo": [
       { "Name": "Console" },
@@ -58,11 +63,14 @@ public static IHostBuilder CreateHostBuilder(string[] args) =>
           "schemaName": "log",
           "autoCreateSqlTable": true,
           "restrictedToMinimumLevel": "Information"
-
         }
       }
-
-
     ]
   }
+```
+
+## Capturar peticiones 
+Agregar el middleware al método Configure (net5) en archivo `Startup.cs`  
+``` csharp
+app.UseSerilogRequestLogging();
 ```
