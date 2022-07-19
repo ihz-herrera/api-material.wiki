@@ -3,5 +3,8 @@
 [Serilog Getting Started](https://github.com/serilog/serilog/wiki/Getting-Started)\
 [Connection Strings](https://www.connectionstrings.com/)\
 [Entity Framework](https://www.entityframeworktutorial.net/efcore/entity-framework-core.aspx)\
+[SQLiteStudio](https://sqlitestudio.pl/)\
 [SQL to Entity](https://codverter.com/src/sqltoclass?prg=1&db=1&sample=1)
+
+
 
