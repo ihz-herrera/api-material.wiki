@@ -3,35 +3,20 @@
 Agregar configuración de Serilog en archivo  `program.cs` 
 
 ``` csharp
-public static void Main(string[] args)
-{
 
-    //Tag: Cargar configuracion de logger
-    var configuration = new ConfigurationBuilder()
-        .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
-        .Build();
+//Tag: Cargar configuracion de logger
+var configuration = new ConfigurationBuilder()
+    .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
+    .Build();
 
-    //Tag: Construir Logger
-    Log.Logger = new LoggerConfiguration()
-        .ReadFrom.Configuration(configuration)
-        .CreateLogger();
-            
+//Tag: Construir Logger
+Log.Logger = new LoggerConfiguration()
+    .ReadFrom.Configuration(configuration)
+    .CreateLogger();
+```            
 
-    try
-    {
-        Log.Information("Aplicación Iniciada");
-        CreateHostBuilder(args).Build().Run();
-
-    }catch(Exception ex)
-    {
-        Log.Fatal(ex, "La aplicación no pudo ser iniciada");
-    }
-    finally
-    {
-        Log.CloseAndFlush();
-    }
-}
-
+Implementar Serilog en los servicios
+``` csharp
 public static IHostBuilder CreateHostBuilder(string[] args) =>
     Host.CreateDefaultBuilder(args)
         .UseSerilog() //Tag: Implementación Serilog
@@ -42,3 +27,42 @@ public static IHostBuilder CreateHostBuilder(string[] args) =>
     ;
 ```
 
+## Agregar configuración de Serilog en appsettings.json
+
+``` json
+"Serilog": {
+    "MinimumLevel": {
+      "Default": "Information",
+      "Override": {
+        "Microsoft": "Warning",
+        "System": "Warning"
+      }
+    },
+
+    "Enrich": [ "FromLogContext", "WithMachineName", "WithProcessId", "WithThreadId" ],
+    "WriteTo": [
+      { "Name": "Console" },
+      {
+        "Name": "SQLite",
+        "Args": {
+          "sqliteDbPath": "D:\\01.Entrenamiento\\logs\\AppLogger.db",
+          "tableName": "Log",
+          "restrictedToMinimumLevel": "Warning"
+        }
+      },
+      {
+        "Name": "MSSqlServer",
+        "Args": {
+          "connectionString": "Data Source=servername,port; Initial Catalog=BDEntrenamiento;Integrated Security=True",
+          "tableName": "events",
+          "schemaName": "log",
+          "autoCreateSqlTable": true,
+          "restrictedToMinimumLevel": "Information"
+
+        }
+      }
+
+
+    ]
+  }
+```
