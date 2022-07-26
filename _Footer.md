@@ -5,7 +5,11 @@
 [Entity Framework](https://www.entityframeworktutorial.net/efcore/entity-framework-core.aspx)\
 [SQLiteStudio](https://sqlitestudio.pl/)\
 [Postman](https://www.postman.com/)\
+[JWT.IO](https://jwt.io/)\
 [SQL to Entity](https://codverter.com/src/sqltoclass?prg=1&db=1&sample=1)
+
+
+
 
 
 
