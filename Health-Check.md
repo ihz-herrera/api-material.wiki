@@ -76,7 +76,7 @@ Agregar configuración en archivo `appsettings.json`
     "HealthChecks": [
       {
         "Name": "My Health Checks",
-        "Uri": "/healthDetails"
+        "Uri": "/health-details"
       }
     ],
     "EvaluationTimeInSeconds": 10
