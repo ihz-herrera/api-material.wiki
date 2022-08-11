@@ -94,3 +94,24 @@ Agregar estilo
  --logoImageUrl: url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/.NET_Foundation_Logo.svg/1200px-.NET_Foundation_Logo.svg.png');
 }
 ```
+## Validación de Uris
+Instalar paqeutes Nuget
+``` powershell
+Install-Package AspNetCore.HealthChecks.Uris -version 5.0.1
+```
+Agregamos el Health Check de Uris en el servicio en el archivo `Startup.cs`
+```
+services.AddHealthChecks()
+    .AddCheck("App Running", () => HealthCheckResult.Healthy("Api is working as expected")
+    )
+    .AddSqlServer(
+        cnnString,
+        healthQuery: "select 1", 
+        name: "SQL Server Status", 
+        failureStatus:HealthStatus.Unhealthy
+    ).AddUrlGroup(
+        new Uri("https://auth.bisoft.com.mx/.well-known/openid-configuration"),
+        name: "Security Server",
+        failureStatus: HealthStatus.Degraded
+    );
+```
