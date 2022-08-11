@@ -17,6 +17,7 @@ Agregamos el servicio Health Check a nuestra aplicación en el archivo `Startup.
 services.AddHealthChecks();
 ```
 
+
 Agregamos el mapeo en nuestros endpoint en el archivo `Startup.cs` en en la configuración del método `UseEndPoints()`
 
 ``` csharp
@@ -62,6 +63,11 @@ Instalar paquetes Nuget
 ``` powershell
 Install-Package AspNetCore.HealthChecks.UI.InMemory.Storage -version 5.0.1
 ```
+Configurar servicio de persistencia y Health Check UI
+``` csharp
+services.AddHealthChecksUI().AddInMemoryStorage();
+```
+
 Agregar el mapeo de Health Check UI en el archivo `Setup.cs`
 ~~~ csharp
 endpoints.MapHealthChecksUI( setup=>
@@ -82,3 +88,9 @@ Agregar configuración en archivo `appsettings.json`
     "EvaluationTimeInSeconds": 10
   }
 ``` 
+Agregar estilo
+``` css
+:root {
+ --logoImageUrl: url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/.NET_Foundation_Logo.svg/1200px-.NET_Foundation_Logo.svg.png');
+}
+```
