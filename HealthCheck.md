@@ -7,7 +7,7 @@ Los diferentes niveles de Health Check son:
 
 ## Implementar Health Checks
 
-Intalar librerias Nuget
+Instalar librerías Nuget
 
 ``` powershell
 Install-Package AspNetCore.HealthChecks.UI -version 5.0.1
@@ -16,9 +16,43 @@ Agregamos el servicio Health Check a nuestra aplicación en el archivo `Startup.
 ``` csharp
 services.AddHealthChecks();
 ```
+Agregamos el mapeo en nuestros endpoint en el archivo `Startup.cs` en en la configuración del método `UseEndPoints()`
 
-
-
+``` csharp
+endpoints.MapHealthChecks("/health-check");
+```
+Configuración de Health Check
+``` csharp
+services.AddHealthChecks()
+    .AddCheck("App Running", () =>HealthCheckResult.Healthy("Api is working as expected"));
+```
+## Recuperar detalles de validaciones
+Instalar librerías Nuget
 ```
 Install-Package AspNetCore.HealthChecks.UI.Client -version 5.0.1
+```
+Configurar endpoint para serializar la respuesta
+``` csharp
+endpoints.MapHealthChecks("/health-details", new HealthCheckOptions
+  {
+     ResponseWriter = UIResponseWriter.WriteHealthCheckUIResponse
+  }
+);
+```
+## Health Check para comprobación de base de datos
+Instalación de paquetes Nuget
+``` powershell
+Install-Package AspNetCore.HealthChecks.SqlServer -version 5.0.3
+```
+Configurar servicio Health Check
+``` csharp
+services.AddHealthChecks()
+    .AddCheck("App Running", () => HealthCheckResult.Healthy("Api is working as expected")
+    )
+    .AddSqlServer(
+        cnnString,
+        healthQuery: "select 1", 
+        name: "SQL Server Status", 
+        failureStatus:HealthStatus.Unhealthy
+    );
 ```
