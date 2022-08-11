@@ -100,7 +100,7 @@ Instalar paqeutes Nuget
 Install-Package AspNetCore.HealthChecks.Uris -version 5.0.1
 ```
 Agregamos el Health Check de Uris en el servicio en el archivo `Startup.cs`
-```
+``` csharp
 services.AddHealthChecks()
     .AddCheck("App Running", () => HealthCheckResult.Healthy("Api is working as expected")
     )
@@ -110,7 +110,7 @@ services.AddHealthChecks()
         name: "SQL Server Status", 
         failureStatus:HealthStatus.Unhealthy
     ).AddUrlGroup(
-        new Uri("https://auth.bisoft.com.mx/.well-known/openid-configuration"),
+        new Uri("https://google.com"),
         name: "Security Server",
         failureStatus: HealthStatus.Degraded
     );
