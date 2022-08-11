@@ -16,19 +16,7 @@ Agregamos el servicio Health Check a nuestra aplicación en el archivo `Startup.
 ``` csharp
 services.AddHealthChecks();
 ```
-Agregar configuración en archivo `appsettings.json`
-``` json
- "HealthChecksUI": {
 
-    "HealthChecks": [
-      {
-        "Name": "My Health Checks",
-        "Uri": "/healthDetails"
-      }
-    ],
-    "EvaluationTimeInSeconds": 10
-  }
-``` 
 Agregamos el mapeo en nuestros endpoint en el archivo `Startup.cs` en en la configuración del método `UseEndPoints()`
 
 ``` csharp
@@ -81,3 +69,16 @@ endpoints.MapHealthChecksUI( setup=>
     setup.AddCustomStylesheet("dotnet.css");        
 });
 ~~~
+Agregar configuración en archivo `appsettings.json`
+``` json
+ "HealthChecksUI": {
+
+    "HealthChecks": [
+      {
+        "Name": "My Health Checks",
+        "Uri": "/healthDetails"
+      }
+    ],
+    "EvaluationTimeInSeconds": 10
+  }
+``` 
