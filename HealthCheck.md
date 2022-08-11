@@ -56,3 +56,15 @@ services.AddHealthChecks()
         failureStatus:HealthStatus.Unhealthy
     );
 ```
+## Implementando un Dashboard para monitorear la salud de la aplicación
+Instalar paquetes Nuget
+``` powershell
+Install-Package AspNetCore.HealthChecks.UI.InMemory.Storage -version 5.0.1
+```
+Agregar el mapeo de Health Check UI en el archivo `Setup.cs`
+~~~ csharp
+endpoints.MapHealthChecksUI( setup=>
+{
+    setup.AddCustomStylesheet("dotnet.css");        
+});
+~~~
