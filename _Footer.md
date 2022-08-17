@@ -8,7 +8,7 @@
 [JWT.IO](https://jwt.io/)\
 [SQL to Entity](https://codverter.com/src/sqltoclass?prg=1&db=1&sample=1)\
 [IS4](https://identityserver4.readthedocs.io/en/latest/quickstarts/1_client_credentials.html)\
-[Fluent Validation](https://docs.fluentvalidation.net/en/latest/index.html)
+[Fluent Validation](https://docs.fluentvalidation.net/en/latest/index.html)\
 [Scope Best Practices](https://curity.io/resources/learn/scope-best-practices/)
 
 
