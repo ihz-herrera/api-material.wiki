@@ -14,10 +14,74 @@ Se nos creara un archivo con la extensión .cs llamado UnitTest1 por el momento 
 **Tomando en cuenta esto vamos a segmentar nuestras pruebas en diferentes Apartados dividiendo nuestro nuevo proyecto de pruebas unitarias en carpetas.**
 
 # Para que usar Pruebas Unitarias ? 🙉
-## Para poder **comprobar **que un método concreto del código de producción funciona correctamente, y emitir ciertas regresiones en cualquier parte del ciclo de vida del desarrollo de software.
+## Para poder **comprobar** que un método concreto del código de producción funciona correctamente, y emitir ciertas regresiones en cualquier parte del ciclo de vida del desarrollo de software.
 
 Iniciaremos este webinar primero creando la carpeta llamada **Helpers**, en esta carpeta contendremos clases en su mayoría estáticas que contengan recursos para solventar una o varias prueba unitaria.
 * Crear la carpeta Helpers dentro del proyecto de pruebas unitarias
 * Crear dentro de esta carpeta la clase NumericalExpressionsHelper.cs
 
 ``` csharp
+    public static class NumericalExpressionsHelper
+    {
+        public const string PositiveIntegerOnly = "^[0-9]+$";
+        public const string TenIntegersOnly = "^[0-9]{10}$";
+        public const string SixAndTwo = @"^\d{1,6}(\.\d{1,2})?$";
+        public const string Emails = @"^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$";
+    }
+```
+* Crear una carpeta llamada Tests a nivel de la carpeta Helpers
+* Crear dentro da la carpeta tests una carpeta llamada ExpressionsTest
+* Crear la Clase ExpressionsTest.cs
+
+
+
+``` csharp
+    public class ExpressionsTest
+    {
+        [Fact]
+        public void EmailRegularExp_InvalidInput_ReturnInvalid()
+        {
+
+        }
+
+        [Fact]
+        public void EmailRegularExp_ValidInput_ReturnValid()
+        {
+
+        }
+        [Theory]
+        [InlineData("")]
+        [InlineData("")]
+        [InlineData(" ")]
+        [InlineData("")]
+        [InlineData("")]
+        [InlineData("")]
+        public void NumericalRegulaExp_PositiveIntegerOnly_InvalidInput_ReturnInvalid(string input)
+        {
+
+        }
+        [Theory]
+        [InlineData("")]
+        [InlineData(")]
+        [InlineData("")]
+        public void NumericalRegulaExp_PositiveIntegerOnly_ValidInput_ReturnValid(string input)
+        {
+ 
+        }
+        [Theory]
+        [InlineData("")]
+        [InlineData("")]
+        [InlineData("")]
+        [InlineData("")]
+        [InlineData("")]
+        [InlineData("")]
+        public void NumericalRegulaExp_SixAndTwo_ValidInput_ReturnValid(string input)
+        {
+
+        }
+    }
+```
+# Que es Fact y Theory ? 📰
+El atributo **[Fact]** es utilizado por el ejecutor de pruebas de xUnit.net para identificar una prueba unitaria 'normal' - un método de prueba que no toma argumentos de método
+
+El atributo **[Theory]** espera una o más instancias de DataAttribute para suministrar los valores de los argumentos del método de una prueba parametrizada
