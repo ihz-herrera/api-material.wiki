@@ -86,3 +86,57 @@ Iniciaremos este webinar primero creando la carpeta llamada **Helpers**, en esta
 El atributo **[Fact]** es utilizado por el ejecutor de pruebas de xUnit.net para identificar una prueba unitaria 'normal' - un método de prueba que no toma argumentos de método
 
 El atributo **[Theory]** espera una o más instancias de DataAttribute para suministrar los valores de los argumentos del método de una prueba parametrizada
+
+# Otros Recursos 📝
+**ClaimsCompare.cs**
+
+``` csharp
+    public class ClaimsCompare : EqualityComparer<Claim>
+    {
+        public override bool Equals(Claim x, Claim y)
+        {
+            if (x == null || y == null)
+                return false;
+            return (x.Type == y.Type && x.Value == y.Value);
+        }
+
+        public override int GetHashCode([DisallowNull] Claim claim)
+        {
+            return claim.GetHashCode();
+        }
+    }
+```
+
+**ClaimsCompareTest.cs**
+
+``` csharp
+    public class ClaimsCompareTest
+    {
+        protected readonly ClaimsCompare _compare;
+        public ClaimsCompareTest()
+        {
+            _compare = new ClaimsCompare();
+        }
+        [Fact]
+        public void ClaimsCompare_GetHashcode()
+        {
+
+        }
+        [Fact]
+        public void ClaimsCompare_Equals_NullClaims_ReturnFalse()
+        {
+
+        }
+        [Theory]
+        [InlineData("123","123")]
+        [InlineData("ABC","123")]
+        public void ClaimsCompare_Equals_ValidateEqualClaims_ReturnTrue(string value,string type)
+        {
+
+        }
+    }
+```
+
+# Que es Mock ? 🦧
+
+Moq (pronounced "Mock-you" or just "Mock") is the only mocking library for .NET developed from scratch to take full advantage of .NET Linq expression trees and lambda expressions, which makes it the most productive, type-safe and refactoring-friendly mocking library available. And it supports mocking interfaces as well as classes. Its API is extremely simple and straightforward, and doesn't require any prior knowledge or experience with mocking concepts.
