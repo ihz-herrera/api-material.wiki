@@ -32,3 +32,9 @@ Hacer supuestos sobre el comportamiento del sistema en su estructura o secuencia
 
 ## Blind faith
 Despreocuparse de la comprobación de los resultados que produce una subrutina, o bien de la efectividad de un parche o solución a un problema.
+
+## Primitive Obsession
+Es un code smell y tipo de anti-patron donde estas tratando de usar datos primitivos para definir modelos basicos de dominio. Es una obsesion en usar primitivos para todo, y ciertamente no es la mejor manera.
+
+
+
