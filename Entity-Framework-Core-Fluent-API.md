@@ -1,8 +1,8 @@
 # Entity Framework Core
 
-* Es una tecnología de acceso a datos
-* Es multiplataforma y de código abierto
-* Permite controlar una base de datos relacional usando un lenguaje de programación en lugar de * SQL estándar o uno de sus dialectos
+* Es una tecnología de acceso a datos.
+* Es multiplataforma y de código abierto.
+* Permite controlar una base de datos relacional usando un lenguaje de programación en lugar de SQL estándar o uno de sus dialectos.
 * Libera al programador de escribir gran cantidad de código repetitivo para acceder a los datos.
 
 ### [Fluent API Entity Framework Core](https://www.entityframeworktutorial.net/efcore/fluent-api-in-entity-framework-core.aspx) 
