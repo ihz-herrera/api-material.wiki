@@ -26,6 +26,48 @@ services.AddControllers().AddJsonOptions(x => x.JsonSerializerOptions.ReferenceH
  services.AddControllers()
     .AddXmlSerializerFormatters();
  ```
+### Resultado Ejemplo
+``` json
+{
+    "$id": "1",
+    "$values": [
+        {
+            "$id": "2",
+            "idProfesor": 1,
+            "nombre": "Beatriz",
+            "cursos": {
+                "$id": "3",
+                "$values": [
+                    {
+                        "$id": "4",
+                        "idCurso": 1,
+                        "descripcion": "CSharp",
+                        "idProfesor": 1,
+                        "profesor": {
+                            "$ref": "2"
+                        },
+                        "alumnos": {
+                            "$id": "5",
+                            "$values": [
+                                {
+                                    "$id": "6",
+                                    "idAlumno": 1,
+                                    "nombre": "Alumno  A",
+                                    "nacimiento": "1985-10-04T00:00:00",
+                                    "idCurso": 1,
+                                    "curso": {
+                                        "$ref": "4"
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            }
+        }
+    ]
+}
+```
 
 
  ### Instalar Paquete Nuget
@@ -42,6 +84,30 @@ Install-Package Microsoft.AspNetCore.Mvc.NewtonsoftJson -Version 5.0.17
             );
  ```
 
+### Resultado Ejemplo
+``` json
+[
+    {
+        "idProfesor": 1,
+        "nombre": "Beatriz",
+        "cursos": [
+            {
+                "idCurso": 1,
+                "descripcion": "CSharp",
+                "idProfesor": 1,
+                "alumnos": [
+                    {
+                        "idAlumno": 1,
+                        "nombre": "Alumno  A",
+                        "nacimiento": "1985-10-04T00:00:00",
+                        "idCurso": 1
+                    }
+                ]
+            }
+        ]
+    }
+]
+```
 
 
 
