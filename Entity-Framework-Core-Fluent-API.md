@@ -17,6 +17,9 @@
 
 
 ### Ignorar Referencia Circular en [NewtonSoftSerializer](https://docs.microsoft.com/en-us/dotnet/standard/serialization/system-text-json-preserve-references?pivots=dotnet-5-0#ignore-circular-references)
+
+### Opción 1
+
  ``` csharp
 services.AddControllers().AddJsonOptions(x => x.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.Preserve);
  ``` 
@@ -70,19 +73,21 @@ services.AddControllers().AddJsonOptions(x => x.JsonSerializerOptions.ReferenceH
 ```
 
 
- ### Instalar Paquete Nuget
+### Opción 2
 
- ``` powershell
+### Instalar Paquete Nuget
+
+``` powershell
 Install-Package Microsoft.AspNetCore.Mvc.NewtonsoftJson -Version 5.0.17
- ```
+```
 
- Configurar Servicio
- ``` csharp
+Configurar Servicio
+``` csharp
  services.AddControllersWithViews()
                 .AddNewtonsoftJson(options =>
                 options.SerializerSettings.ReferenceLoopHandling = Newtonsoft.Json.ReferenceLoopHandling.Ignore
             );
- ```
+```
 
 ### Resultado Ejemplo
 ``` json
