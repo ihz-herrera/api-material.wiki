@@ -217,7 +217,9 @@ A text value is required. This text describes the code snippet.
 Specifies a function to execute when the literal or object receives focus in Visual Studio.
 
 > [!NOTE]
-> Not all languages support `function` elements. See language specific documentation for what functions are available.
+> Not all languages support `function` elements. See language specific documentation for [csharp](https://learn.microsoft.com/en-us/visualstudio/ide/code-snippet-functions?view=vs-2022#functions).
+
+
 
 ```xml
 <Function>
@@ -232,6 +234,12 @@ Specifies a function to execute when the literal or object receives focus in Vis
 
 A text value is required. This text specifies a function to execute when the literal or object field receives focus in Visual Studio.
 
+The following table describes the functions available for use with the `Function` element in code snippets.
+|Function|Description|
+| - |-----------------|
+| `GenerateSwitchCases(EnumerationLiteral)` | Generates a switch statement and a set of case statements for the members of the enumeration specified by the EnumerationLiteral parameter. The EnumerationLiteral parameter must be either a reference to an enumeration literal or an enumeration type.|  
+| `ClassName()` | Returns the name of the class that contains the inserted snippet.|
+| `SimpleTypeName(TypeName)` |Reduces the TypeName parameter to its simplest form in the context in which the snippet was invoked. |
 ## Header element
 
 Specifies general information about the IntelliSense Code Snippet.
