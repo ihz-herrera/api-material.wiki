@@ -32,7 +32,10 @@
             <Code Language="CSharp|VB|CPP|XAML|XML|JavaScript|TypeScript|SQL|HTML"  
                 Kind="method body|method decl|type decl|page|file|any"
                         Delimiter="$ «delimitador de literales»)"><!-- 2.4 -->
-                <![CDATA[double root = Math.Sqrt($Number$);]]> 
+                <![CDATA[
+                       double root = Math.Sqrt($Number$);
+                        $selected$ //use when type is SurroundWith
+                 ]]> 
             </Code>
             <!-- ... Other code ... -->
             <Declarations> <!-- 2.2 -->
@@ -40,7 +43,7 @@
                     <ID>Number</ID>
                     <ToolTip>Choose the number you want the square root of.</ToolTip>
                     <Default>16</Default>
-                    <Function></Function> <!-- 2.2.2 -->
+                    <Function>GenerateSwitchCases(EnumerationLiteral)|ClassName()|SimpleTypeName(TypeName)</Function> <!-- 2.2.2 -->
                     <Object></Object>
                 </Literal> <!-- 2.2.1 -->
                 <Object> <!-- 2.2.1 -->
