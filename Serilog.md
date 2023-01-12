@@ -1,5 +1,12 @@
 ## Configurar Serilog HardCode
 
+### Instalar Librerías Nuget
+``` powershell
+Install-Package Serilog.AspNetCore -version 5.0.0
+```
+
+
+
 ``` csharp
 Log.Logger = new LoggerConfiguration()
    .MinimumLevel.Debug()
