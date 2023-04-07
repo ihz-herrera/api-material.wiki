@@ -36,5 +36,8 @@ Despreocuparse de la comprobación de los resultados que produce una subrutina, 
 ## Primitive Obsession
 Es un code smell y tipo de anti-patron donde estas tratando de usar datos primitivos para definir modelos basicos de dominio. Es una obsesion en usar primitivos para todo, y ciertamente no es la mejor manera.
 
+## Modelo de Dominio Anémico
 
+En domain driven design se suele hablar del anti-patrón o smell del modelo anémico. Este anti-patrón ocurre cuando las entidades de dominio están diseñadas de tal modo que no son más que simples DTO, objetos que contienen estado, pero que no tienen apenas comportamiento de negocio, o simplemente no tienen ninguno en absoluto.
 
+En esos casos, el comportamiento de negocio suele estar distribuido en diferentes tipos de objetos: servicios, managers, etc, los cuales se realizan su tarea preguntando a nuestras magras entidades sobre su estado y cambiándolo si es necesario.
