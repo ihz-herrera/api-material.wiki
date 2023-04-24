@@ -43,3 +43,8 @@ En domain driven design se suele hablar del anti-patrón o smell del modelo ané
 En esos casos, el comportamiento de negocio suele estar distribuido en diferentes tipos de objetos: servicios, managers, etc, los cuales se realizan su tarea preguntando a nuestras magras entidades sobre su estado y cambiándolo si es necesario.
 
 ## [Naming Smell](https://hilton.org.uk/blog/naming-smells)
+
+## [Naming Part 2](https://www.mindprod.com/jgloss/unmainnaming.html)
+
+
+## [variable-name-anti-patterns](https://www.codewithjason.com/variable-name-anti-patterns/)
