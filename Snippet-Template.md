@@ -28,6 +28,9 @@
                 <Import>
                     <Namespace>System.IO</Namespace>
                 </Import>
+                <Import>
+                    <Namespace>System.Reflexion</Namespace>
+                </Import>
             </Imports>  <!-- 2.1 -->
             <Code Language="CSharp|VB|CPP|XAML|XML|JavaScript|TypeScript|SQL|HTML"  
                 Kind="method body|method decl|type decl|page|file|any"
