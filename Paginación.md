@@ -1,5 +1,3 @@
-# Paginación
-
 By [desarrollador55](https://github.com/desarrollador55)
 
 
