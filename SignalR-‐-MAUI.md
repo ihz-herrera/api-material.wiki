@@ -2,7 +2,6 @@ Para implementar una solución en tiempo real en una aplicación que consume una
 
 ### 1. Establecer una conexión en tiempo real entre la API y la aplicación MAUI
 
-Para lograr una comunicación en tiempo real, puedes usar **SignalR**, un framework de ASP.NET para agregar funcionalidades de comunicación en tiempo real a tus aplicaciones.
 
 #### Paso a Paso para Implementar SignalR:
 
@@ -80,6 +79,8 @@ Para lograr una comunicación en tiempo real, puedes usar **SignalR**, un framew
      await hubConnection.StartAsync();
      ```
 
+ 
+
 ### 2. Manejo de Eventos y Actualización de la Colección
 
 Cuando la API actualice un registro, deberá notificar a los clientes conectados a través de SignalR:
@@ -106,3 +107,97 @@ hubConnection.On<string>("ReceiveMessage", (message) =>
     });
 });
 ```
+
+### 3. (Opcional) Diseñar un Servicio para facilitar la implementación:
+
+* Abstracción de los métodos y operaciones: Crear servicio que puede ser inyectado
+
+``` csharp
+public interface ISignalRService
+{
+    Task ConnectAsync();
+    Task DisconnectAsync();
+    event Action<string> OnMessageReceived;
+}
+
+public class SignalRService : ISignalRService
+{
+    private HubConnection _hubConnection;
+
+    public event Action<string> OnMessageReceived;
+
+    
+    //Evaluar si la url se va a recibir por parametro por constructor
+    public SignalRService()
+    {
+        _hubConnection = new HubConnectionBuilder()
+            .WithUrl("https://apipharmapicking/tuhub")
+            .Build();
+
+        _hubConnection.On<string>("ReceiveMessage", (message) =>
+        {
+            OnMessageReceived?.Invoke(message);
+        });
+    }
+
+    public async Task ConnectAsync()
+    {
+        if (_hubConnection.State == HubConnectionState.Disconnected)
+        {
+            await _hubConnection.StartAsync();
+        }
+    }
+
+    public async Task DisconnectAsync()
+    {
+        if (_hubConnection.State == HubConnectionState.Connected)
+        {
+            await _hubConnection.StopAsync();
+        }
+    }
+}
+
+```
+* Inyectar el Servicio en el viewmodel
+
+``` csharp
+public class NombreViewModel : ViewModelBase
+{
+    private readonly ISignalRService _signalRService;
+    public ObservableRangeCollection<Item> Items { get; }
+
+    //Constructor
+    public NombreViewModel(ISignalRService signalRService)
+    {
+        //Si no se esta utilizando inyección, se puede instanciar el servicio aquí
+        //_signalRService = new SignalRService();
+        _signalRService = signalRService;
+        Items = new ObservableRangeCollection<Item>();
+
+        _signalRService.OnMessageReceived += UpdateCollectionBasedOnMessage;
+    }
+
+    private void UpdateCollectionBasedOnMessage(string message)
+    {
+        // Actualizar la colección según el mensaje recibido
+        Device.BeginInvokeOnMainThread(() =>
+        {
+            // Actualizar Items aquí
+        });
+    }
+
+    //Conectarse al HUB
+    public async Task InitializeAsync()
+    {
+        await _signalRService.ConnectAsync();
+    }
+
+    //Si ya hay un método que libere memoria cuando el usuario se sale de la operación 
+    public async Task CleanupAsync()
+    {
+        await _signalRService.DisconnectAsync();
+        _signalRService.OnMessageReceived -= UpdateCollectionBasedOnMessage;
+    }
+}
+```
+
