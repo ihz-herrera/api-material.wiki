@@ -1,5 +1,6 @@
 [Rate Limiting Middleware](https://learn.microsoft.com/en-us/aspnet/core/performance/rate-limit?view=aspnetcore-7.0)
 
+## Rate Limiter .Net 7 +
 
 Para implementar el limitador de solicitudes es necesario importar las siguientes librerías que solo están disponibles en net 7 en el archivo `program.cs` de la aplicación aspnet core.
 
@@ -77,4 +78,110 @@ public class Home2Controller : Controller
 }
 ```
 
+### Responder con un mensaje en caso de que se rechace la solicitud
 
+
+``` csharp
+//Rate limiter policy
+builder.Services.AddRateLimiter(_ =>
+{ 
+ _.OnRejected = (context, _) =>
+ {
+     if (context.Lease.TryGetMetadata(MetadataName.RetryAfter, out var retryAfter))
+     {
+         context.HttpContext.Response.Headers.RetryAfter =
+             ((int)retryAfter.TotalSeconds).ToString(NumberFormatInfo.InvariantInfo);
+     }
+
+     context.HttpContext.Response.StatusCode = StatusCodes.Status429TooManyRequests;
+     context.HttpContext.Response.WriteAsync("Too many requests. Please try again later.");
+
+     return new ValueTask();
+ };
+
+_.AddFixedWindowLimiter(policyName: "Fixed", options =>
+{
+    options.PermitLimit = 4;
+    options.Window = TimeSpan.FromSeconds(60);
+    options.QueueProcessingOrder = System.Threading.RateLimiting.QueueProcessingOrder.OldestFirst;
+    options.QueueLimit = 0;
+});
+
+});
+```
+
+## Rate Limiter Net 6
+
+### Utilizar la Biblioteca AspNetCoreRateLimit
+
+Otra alternativa es utilizar una biblioteca de terceros, como [AspNetCoreRateLimit](https://github.com/stefanprodan/AspNetCoreRateLimit). Esta biblioteca facilita la implementación de limitación de solicitudes.
+
+1. **Instalar el paquete NuGet**:
+
+   ```bash
+   dotnet add package AspNetCoreRateLimit
+   ```
+
+2. **Configurar en `Program.cs` o `Startup.cs`**:
+
+   Añade las configuraciones para AspNetCoreRateLimit:
+
+   ``` csharp
+   public class Startup
+   {
+       public void ConfigureServices(IServiceCollection services)
+       {
+           services.AddMemoryCache();
+           services.Configure<IpRateLimitOptions>(options =>
+           {
+               options.GeneralRules = new List<RateLimitRule>
+               {
+                   new RateLimitRule
+                   {
+                       Endpoint = "*",
+                       Limit = 10,
+                       Period = "1m"
+                   }
+               };
+           });
+           services.AddInMemoryRateLimiting();
+           services.AddSingleton<IRateLimitConfiguration, RateLimitConfiguration>();
+
+           services.AddControllers();
+       }
+
+       public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
+       {
+           app.UseIpRateLimiting();
+
+           app.UseRouting();
+           app.UseEndpoints(endpoints =>
+           {
+               endpoints.MapControllers();
+           });
+       }
+   }
+   ```
+
+   En este ejemplo, la configuración establece un límite de 10 solicitudes por minuto para cualquier endpoint (`*`).
+
+3. **Añadir Configuración de Archivo JSON**:
+
+   También puedes agregar configuraciones en el archivo `appsettings.json` para hacer el rate limiting más configurable:
+
+   ```json
+   "IpRateLimiting": {
+       "EnableEndpointRateLimiting": true,
+       "StackBlockedRequests": false,
+       "RealIpHeader": "X-Real-IP",
+       "ClientIdHeader": "X-ClientId",
+       "HttpStatusCode": 429,
+       "GeneralRules": [
+           {
+               "Endpoint": "*",
+               "Period": "1m",
+               "Limit": 10
+           }
+       ]
+   }
+   ```
