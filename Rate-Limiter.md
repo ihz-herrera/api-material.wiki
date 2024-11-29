@@ -189,45 +189,17 @@ Otra alternativa es utilizar una biblioteca de terceros, como [AspNetCoreRateLim
 ### Segmentar Rate Limiter por Ip - .Net 7+
 
 ```csharp
-var builder = WebApplication.CreateBuilder(args);
-
-// Configurar el servicio de Rate Limiting usando particionamiento por IP
 builder.Services.AddRateLimiter(options =>
 {
-    options.AddPartitionedRateLimiter<HttpContext, string>("IpRateLimiting", context =>
-    {
-        var clientIp = context.Connection.RemoteIpAddress?.ToString();
-
-        return RateLimitPartition.GetFixedWindowLimiter(clientIp ?? "unknown", partition =>
-        {
-            return new FixedWindowRateLimiterOptions
-            {
-                PermitLimit = 10, // Límite de solicitudes permitidas
-                Window = TimeSpan.FromMinutes(1), // Ventana de 1 minuto
-                QueueProcessingOrder = QueueProcessingOrder.OldestFirst,
-                QueueLimit = 2 // Límite de cola para solicitudes adicionales
-            };
-        });
-    });
-
-    // Opcional: Configurar la acción al rechazar una solicitud
-    options.OnRejected = (context, cancellationToken) =>
-    {
-        context.HttpContext.Response.StatusCode = StatusCodes.Status429TooManyRequests;
-        return context.HttpContext.Response.WriteAsync("Rate limit exceeded. Try again later.", cancellationToken);
-    };
+    options.AddPolicy("fixed-window", httpContext =>
+    RateLimitPartition.GetFixedWindowLimiter(
+        partitionKey: httpContext.Connection.RemoteIpAddress''.ToString(),
+  factory: _ => new FixedWindowRateLimiterOptions
+  {
+      PermitLimit = 60,
+      Window = TimeSpan.FromSeconds(15),
+      QueueLimit = 0,
+      QueueProcessingOrder = QueueProcessingOrder.OldestFirst
+  }));
 });
-
-var app = builder.Build();
-
-// Usar el middleware de Rate Limiting
-app.UseRateLimiter();
-
-// Configurar los endpoints y aplicar la política de Rate Limiting por IP
-app.MapGet("/weatherforecast", () =>
-{
-    return Results.Ok("Weather data");
-}).RequireRateLimiting("IpRateLimiting");
-
-app.Run();
 ```
